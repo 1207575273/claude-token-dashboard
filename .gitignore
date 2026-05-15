@@ -24,3 +24,6 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+
+# 凭证 (绝不提交)
+.npmrc
