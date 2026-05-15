@@ -1,6 +1,6 @@
 {
   "name": "claude-token-dashboard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "扫描本机 Claude Code 会话 (~/.claude/projects),统计 4 维 token (输入/输出/缓存读/缓存写) 并生成可交互 HTML 大盘,跨平台 (Windows / macOS / Linux)",
   "type": "module",
   "bin": {
