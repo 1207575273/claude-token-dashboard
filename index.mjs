@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 import path from 'node:path';
 import { exec } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { mkdir } from 'node:fs/promises';
 
 import { scanProjects } from './lib/scanner.mjs';
 import { aggregate } from './lib/aggregator.mjs';
 import { renderTerminal, renderHtml } from './lib/renderer.mjs';
 import { resolveClaudeRoot, listCandidateRoots } from './lib/paths.mjs';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_OUT = path.join(HERE, 'dist', 'report.html');
+// 默认产物落到调用方当前工作目录, 不污染全局包安装目录
+const DEFAULT_OUT = path.join(process.cwd(), 'claude-token-report.html');
 
 function parseArgs(argv) {
   const args = { root: null, out: DEFAULT_OUT, open: false, json: null };
@@ -94,14 +94,20 @@ async function main() {
 
   console.log('\n' + renderTerminal(agg) + '\n');
 
-  await renderHtml(agg, args.out);
-  console.log(`[INFO] HTML 大盘已生成: ${args.out}`);
+  const outAbs = path.resolve(args.out);
+  await mkdir(path.dirname(outAbs), { recursive: true });
+  await renderHtml(agg, outAbs);
+  console.log(`[INFO] HTML 大盘已生成: ${outAbs}`);
 
   if (args.json) {
+    const jsonAbs = path.resolve(args.json);
+    await mkdir(path.dirname(jsonAbs), { recursive: true });
     const { writeFile } = await import('node:fs/promises');
-    await writeFile(args.json, JSON.stringify(agg, null, 2), 'utf8');
-    console.log(`[INFO] JSON 数据已写入: ${args.json}`);
+    await writeFile(jsonAbs, JSON.stringify(agg, null, 2), 'utf8');
+    console.log(`[INFO] JSON 数据已写入: ${jsonAbs}`);
   }
+
+  args.out = outAbs;
 
   if (args.open) openInBrowser(args.out);
 }
