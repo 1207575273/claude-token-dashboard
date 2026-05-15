@@ -1,0 +1,26 @@
+# 依赖与构建
+node_modules/
+dist/
+*.tgz
+
+# 运行产物
+report.html
+report.json
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+.history/
+
+# 环境
+.env
+.env.*
+!.env.example

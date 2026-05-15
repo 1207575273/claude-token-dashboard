@@ -1,0 +1,9 @@
+# npm 发包额外排除项(优先以 package.json 的 files 白名单为准)
+dist/
+.gitignore
+.npmignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
