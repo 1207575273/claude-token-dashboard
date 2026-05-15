@@ -34,5 +34,16 @@
     "cost"
   ],
   "author": "codeYang",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1207575273/claude-token-dashboard.git"
+  },
+  "homepage": "https://github.com/1207575273/claude-token-dashboard#readme",
+  "bugs": {
+    "url": "https://github.com/1207575273/claude-token-dashboard/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
